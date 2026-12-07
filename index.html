@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediAlert — Prescripción y Seguimiento de Medicamentos</title>
+  <meta
+    name="description"
+    content="MediAlert es una aplicación Android que conecta al médico y al paciente para emitir recetas digitales, enviar recordatorios confiables sin internet y monitorear el apego al tratamiento."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación principal -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand" aria-label="MediAlert Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            <path d="M8.5 11h2l1.2-2.2 1.6 4.4 1.2-2.2h1.5" />
+          </svg>
+        </span>
+        <span class="brand__text">MediAlert</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#problema">El problema</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#roles">Roles</a>
+        <a href="#comparativa">Ventajas</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto" class="btn btn--primary btn--sm nav-links__cta">Contactar equipo</a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__grid"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__badge reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Aplicación Android · Control Clínico</span>
+          </div>
+
+          <h1 class="hero__title reveal" data-delay="100">
+            Tu tratamiento a tiempo, con tu médico al pendiente.
+          </h1>
+
+          <p class="hero__subtitle reveal" data-delay="180">
+            MediAlert acompaña al paciente y a su médico durante todo el tratamiento. El médico emite y firma la receta desde la aplicación; el paciente recibe recordatorios confiables incluso sin internet y confirma cada toma con un solo toque.
+          </p>
+
+          <div class="hero__actions reveal" data-delay="260">
+            <a href="#contacto" class="btn btn--white btn--lg">
+              <span>Hablar con el equipo</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#como-funciona" class="btn btn--ghost-light btn--lg">
+              <span>Explorar funcionamiento</span>
+            </a>
+          </div>
+
+          <div class="hero__metrics reveal" data-delay="340">
+            <div class="metric-item">
+              <strong class="metric-item__value" data-count="50" data-suffix="%">0%</strong>
+              <span class="metric-item__label">Brecha de apego reportada por la OMS</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-item__value" data-count="3" data-suffix=" tomas">0 tomas</strong>
+              <span class="metric-item__label">Perdidas seguidas activan alerta médica</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong class="metric-item__value" data-count="100" data-suffix="%">0%</strong>
+              <span class="metric-item__label">Operación local sin conexión a internet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Phone Mockup matching MediAlert Figma UI -->
+        <div class="hero__showcase reveal" data-delay="220">
+          <div class="phone-switcher" role="tablist" aria-label="Vistas interactivas de MediAlert">
+            <button class="phone-switcher__btn is-active" type="button" role="tab" aria-selected="true" data-screen="hoy">
+              Hoy
+            </button>
+            <button class="phone-switcher__btn" type="button" role="tab" aria-selected="false" data-screen="recordatorio">
+              Recordatorio
+            </button>
+            <button class="phone-switcher__btn" type="button" role="tab" aria-selected="false" data-screen="medico">
+              Panel médico
+            </button>
+            <button class="phone-switcher__btn" type="button" role="tab" aria-selected="false" data-screen="qr">
+              Vincular QR
+            </button>
+          </div>
+
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-frame__notch" aria-hidden="true"></div>
+            <div class="phone-screen" id="phoneScreen">
+              <!-- Screen 1: Hoy (Paciente) -->
+              <div class="app-view is-active" data-view="hoy">
+                <div class="app-header">
+                  <div class="app-header__top">
+                    <span class="app-avatar">AL</span>
+                    <span class="app-chip">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                        <path d="M12 6v6l4 2" />
+                      </svg>
+                      Mis tomas
+                    </span>
+                  </div>
+                  <h2 class="app-header__title">Hola, Ana María</h2>
+                  <p class="app-header__sub">Jueves 19 de noviembre · 4 tomas hoy</p>
+                </div>
+
+                <div class="app-sheet">
+                  <div class="dose-hero-card" id="heroDoseCard">
+                    <div class="dose-hero-card__meta">
+                      <span class="dose-pill-live">
+                        <span class="pulse-dot"></span>
+                        AHORA · 02:00 PM
+                      </span>
+                      <span class="dose-countdown" id="doseStatusBadge">en 5 min</span>
+                    </div>
+                    <h3 class="dose-hero-card__title">Amoxicilina · 500 mg</h3>
+                    <p class="dose-hero-card__desc">1 cápsula · Tomar después de comer</p>
+                    <div class="dose-hero-card__actions">
+                      <button type="button" class="dose-btn dose-btn--primary" data-dose-action="tomada">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        Tomar
+                      </button>
+                      <button type="button" class="dose-btn dose-btn--ghost" data-dose-action="pospuesta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                        Posponer
+                      </button>
+                      <button type="button" class="dose-btn dose-btn--ghost" data-dose-action="omitida">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /></svg>
+                        Omitir
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="app-section-head">
+                    <span>Tomas del día</span>
+                    <span class="app-section-head__count" id="doseProgressCount">1 de 4</span>
+                  </div>
+
+                  <div class="dose-list">
+                    <div class="dose-row">
+                      <span class="dose-row__time">08:00<br />AM</span>
+                      <div class="dose-row__icon dose-row__icon--success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                      </div>
+                      <div class="dose-row__info">
+                        <strong>Amoxicilina · 500 mg</strong>
+                        <span>Confirmada a las 08:03 AM</span>
+                      </div>
+                      <span class="status-tag status-tag--success">Tomada</span>
+                    </div>
+
+                    <div class="dose-row">
+                      <span class="dose-row__time">10:00<br />AM</span>
+                      <div class="dose-row__icon dose-row__icon--error">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                      </div>
+                      <div class="dose-row__info">
+                        <strong>Loratadina · 10 mg</strong>
+                        <span>Sin respuesta en 2 horas</span>
+                      </div>
+                      <span class="status-tag status-tag--error">Perdida</span>
+                    </div>
+
+                    <div class="dose-row dose-row--active" id="activeDoseRow">
+                      <span class="dose-row__time">02:00<br />PM</span>
+                      <div class="dose-row__icon dose-row__icon--primary" id="activeDoseIcon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+                      </div>
+                      <div class="dose-row__info">
+                        <strong>Amoxicilina · 500 mg</strong>
+                        <span id="activeDoseSub">Toca para responder</span>
+                      </div>
+                      <span class="status-tag status-tag--primary" id="activeDoseTag">Ahora</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 2: Recordatorio Fullscreen -->
+              <div class="app-view app-view--reminder" data-view="recordatorio">
+                <div class="reminder-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                  Recordatorio de toma
+                </div>
+
+                <div class="reminder-pulse" id="reminderPulse">
+                  <div class="reminder-pulse__ring"></div>
+                  <div class="reminder-pulse__core">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
+                      <path d="m8.5 8.5 7 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="reminder-time">02:00 PM</div>
+                <div class="reminder-med">Amoxicilina · 500 mg</div>
+                <div class="reminder-inst">1 cápsula · Tomar después de comer</div>
+
+                <div class="reminder-flash-row">
+                  <div>
+                    <strong>Alerta con linterna</strong>
+                    <span>Se apaga al responder</span>
+                  </div>
+                  <button type="button" class="mini-switch is-on" id="flashlightToggle" aria-label="Alternar alerta con linterna" aria-pressed="true"></button>
+                </div>
+
+                <div class="reminder-actions">
+                  <button type="button" class="reminder-btn reminder-btn--confirm" id="reminderConfirmBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                    Tomar
+                  </button>
+                  <button type="button" class="reminder-btn reminder-btn--secondary" id="reminderSnoozeBtn">
+                    Posponer 15 min
+                  </button>
+                </div>
+                <p class="reminder-footnote" id="reminderFeedback">Pospuesta 1 de 3 veces · Sin respuesta en 2 h se marca perdida</p>
+              </div>
+
+              <!-- Screen 3: Panel Médico -->
+              <div class="app-view" data-view="medico">
+                <div class="app-header">
+                  <div class="app-header__top">
+                    <span class="app-avatar">CM</span>
+                    <span class="app-chip">Panel médico</span>
+                  </div>
+                  <h2 class="app-header__title">Dr. Carlos Méndez</h2>
+                  <p class="app-header__sub">3 pacientes · 1 alerta sin leer</p>
+                </div>
+
+                <div class="app-sheet">
+                  <div class="doc-kpi-grid">
+                    <div class="doc-kpi">
+                      <strong>3</strong>
+                      <span>Pacientes</span>
+                    </div>
+                    <div class="doc-kpi">
+                      <strong>4</strong>
+                      <span>Recetas</span>
+                    </div>
+                    <div class="doc-kpi doc-kpi--alert">
+                      <strong>1</strong>
+                      <span>Alertas</span>
+                    </div>
+                  </div>
+
+                  <div class="app-section-head">
+                    <span>Mis pacientes</span>
+                    <span class="app-section-head__count">Por atención</span>
+                  </div>
+
+                  <div class="patient-list">
+                    <div class="patient-row patient-row--alert">
+                      <span class="patient-initials patient-initials--error">RS</span>
+                      <div class="patient-row__info">
+                        <strong>Roberto Sánchez</strong>
+                        <span>Losartán 50 mg · 3 tomas perdidas</span>
+                      </div>
+                      <span class="status-tag status-tag--error">45%</span>
+                    </div>
+
+                    <div class="patient-row">
+                      <span class="patient-initials patient-initials--success">AL</span>
+                      <div class="patient-row__info">
+                        <strong>Ana María López</strong>
+                        <span>Amoxicilina 500 mg · Al día</span>
+                      </div>
+                      <span class="status-tag status-tag--success">96%</span>
+                    </div>
+
+                    <div class="patient-row">
+                      <span class="patient-initials patient-initials--warn">AV</span>
+                      <div class="patient-row__info">
+                        <strong>Aurora Villarreal</strong>
+                        <span>Metformina 850 mg · 1 pospuesta</span>
+                      </div>
+                      <span class="status-tag status-tag--warn">78%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 4: Vincular Paciente QR -->
+              <div class="app-view" data-view="qr">
+                <div class="app-header">
+                  <div class="app-header__top">
+                    <span class="app-avatar">QR</span>
+                    <span class="app-chip">Vinculación</span>
+                  </div>
+                  <h2 class="app-header__title">Vincular paciente</h2>
+                  <p class="app-header__sub">Muestra el QR o dicta el código temporal</p>
+                </div>
+
+                <div class="app-sheet app-sheet--center">
+                  <span class="qr-timer">Vence en 14:52</span>
+                  <div class="qr-box" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" fill="none">
+                      <rect x="8" y="8" width="32" height="32" rx="4" stroke="#1E3A8A" stroke-width="6" />
+                      <rect x="18" y="18" width="12" height="12" rx="2" fill="#1E3A8A" />
+                      <rect x="80" y="8" width="32" height="32" rx="4" stroke="#1E3A8A" stroke-width="6" />
+                      <rect x="90" y="18" width="12" height="12" rx="2" fill="#1E3A8A" />
+                      <rect x="8" y="80" width="32" height="32" rx="4" stroke="#1E3A8A" stroke-width="6" />
+                      <rect x="18" y="90" width="12" height="12" rx="2" fill="#1E3A8A" />
+                      <rect x="52" y="12" width="10" height="10" rx="2" fill="#2563EB" />
+                      <rect x="52" y="30" width="10" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="12" y="52" width="10" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="30" y="52" width="10" height="10" rx="2" fill="#2563EB" />
+                      <rect x="50" y="50" width="20" height="20" rx="5" fill="#E6EEFF" stroke="#2563EB" stroke-width="2" />
+                      <path d="M56 60h2.5l1.5-2.5 2 5 1.5-2.5H65" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="80" y="52" width="10" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="98" y="52" width="10" height="10" rx="2" fill="#2563EB" />
+                      <rect x="52" y="80" width="10" height="10" rx="2" fill="#2563EB" />
+                      <rect x="70" y="80" width="10" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="92" y="80" width="16" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="52" y="98" width="16" height="10" rx="2" fill="#1E3A8A" />
+                      <rect x="78" y="98" width="10" height="10" rx="2" fill="#2563EB" />
+                      <rect x="98" y="98" width="10" height="10" rx="2" fill="#1E3A8A" />
+                    </svg>
+                  </div>
+                  <div class="qr-code-pill">
+                    <span>CÓDIGO MANUAL</span>
+                    <strong>MED-8492</strong>
+                  </div>
+                  <p class="qr-caption">Escanea desde "Vincular médico" o escribe el código de un solo uso.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: El problema y desafíos resueltos -->
+    <section class="section" id="problema">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">El desafío clínico</span>
+          <h2 class="section-title">Diseñada para resolver las causas reales del abandono</h2>
+          <p class="section-subtitle">
+            Después de salir de consulta, el paciente depende de su memoria o de una receta en papel, y el médico no sabe si el tratamiento se cumplió hasta la siguiente cita. MediAlert cierra esa brecha.
+          </p>
+        </div>
+
+        <div class="challenge-grid">
+          <article class="feature-card reveal" data-delay="60">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Recordatorios difíciles de ignorar</h3>
+            <p class="feature-card__text">
+              Pantalla guiada de permisos para activar alarmas exactas, notificaciones y uso sin restricción de batería, con vibración y destello de linterna.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="120">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 20h.01" />
+                <path d="M7 20v-4" />
+                <path d="M12 20v-8" />
+                <path d="M17 20V8" />
+                <path d="M22 4v16" />
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Funciona sin conexión a internet</h3>
+            <p class="feature-card__text">
+              Las tomas se guardan localmente en el dispositivo con el aviso claro “Sin conexión · datos guardados” y se sincronizan al recuperar la red.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="180">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Dos roles con navegación dedicada</h3>
+            <p class="feature-card__text">
+              El paciente cuenta con Hoy, Recetas, Médicos e Historial; el médico accede a Pacientes, Alertas y Perfil ordenados por prioridad de atención.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" data-delay="240">
+            <div class="feature-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Accesible para todas las edades</h3>
+            <p class="feature-card__text">
+              Botones grandes con áreas táctiles de al menos 48 dp, una acción principal por pantalla y estados siempre indicados con color, ícono y texto.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Cómo funciona (3 procesos de negocio) -->
+    <section class="section section--tinted" id="como-funciona">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Flujo clínico</span>
+          <h2 class="section-title">Tres procesos claros, sin capturas manuales para el paciente</h2>
+          <p class="section-subtitle">
+            Eliminamos los errores al transcribir medicamentos. El flujo conecta el consultorio con el día a día del paciente en segundos.
+          </p>
+        </div>
+
+        <div class="process-steps">
+          <article class="process-card reveal" data-delay="60">
+            <div class="process-card__num">01</div>
+            <div class="process-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <path d="M14 14h3v3h-3z" />
+                <path d="M18 18h3v3h-3z" />
+              </svg>
+            </div>
+            <h3 class="process-card__title">Vinculación médico–paciente</h3>
+            <p class="process-card__text">
+              El médico genera un código QR temporal con vigencia de 15 minutos y un código manual de respaldo. El paciente lo escanea o lo escribe para quedar vinculado al instante.
+            </p>
+          </article>
+
+          <article class="process-card reveal" data-delay="140">
+            <div class="process-card__num">02</div>
+            <div class="process-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+                <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+                <path d="M2 12a10 10 0 0 1 18-6" />
+                <path d="M2 16h.01" />
+                <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+                <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+                <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+                <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+              </svg>
+            </div>
+            <h3 class="process-card__title">Prescripción con firma biométrica</h3>
+            <p class="process-card__text">
+              El médico captura medicamento, dosis, intervalo y duración, y firma con su huella o PIN. El paciente recibe la receta lista y solo elige la hora de su primera toma.
+            </p>
+          </article>
+
+          <article class="process-card reveal" data-delay="220">
+            <div class="process-card__num">03</div>
+            <div class="process-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3 class="process-card__title">Seguimiento y alertas automáticas</h3>
+            <p class="process-card__text">
+              Cada toma se responde con Tomar, Posponer (hasta 3 veces) u Omitir. Si no hay respuesta en 2 horas se marca perdida y, con 3 pérdidas seguidas, el médico recibe una alerta.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Roles interactivos -->
+    <section class="section" id="roles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Experiencia por perfil</span>
+          <h2 class="section-title">Una interfaz pensada para cada usuario</h2>
+          <p class="section-subtitle">
+            Alterna entre la vista de paciente y la de médico para conocer las funcionalidades clave diseñadas en MediAlert.
+          </p>
+        </div>
+
+        <div class="role-tabs reveal" role="tablist" aria-label="Seleccionar rol">
+          <button class="role-tab is-active" type="button" role="tab" aria-selected="true" data-role="paciente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Perfil Paciente</span>
+          </button>
+          <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="medico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+              <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+              <circle cx="20" cy="10" r="2" />
+            </svg>
+            <span>Perfil Médico</span>
+          </button>
+        </div>
+
+        <div class="role-panel is-active" data-role-panel="paciente">
+          <div class="role-panel__grid">
+            <div class="role-panel__info">
+              <span class="role-badge">Navegación: Hoy · Recetas · Médicos · Historial</span>
+              <h3>Claridad total en cada toma del día</h3>
+              <p>
+                Pensada para personas que necesitan saber exactamente qué tomar y a qué hora, sin configuraciones complejas ni menús escondidos.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Toma actual siempre arriba</strong> con botones claros de Tomar, Posponer u Omitir.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Vista previa de horarios</strong> al elegir la hora de la primera dosis de una receta nueva.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Contacto rápido con su médico</strong> por correo, llamada, WhatsApp o consulta directa.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Historial transparente</strong> con porcentaje de cumplimiento y registro por fecha.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="role-visual-card">
+              <div class="adherence-widget">
+                <div class="adherence-ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="adherence-ring__track" cx="60" cy="60" r="50" />
+                    <circle class="adherence-ring__fill" cx="60" cy="60" r="50" style="--progress: 92" />
+                  </svg>
+                  <div class="adherence-ring__text">
+                    <strong>92%</strong>
+                    <span>Cumplimiento</span>
+                  </div>
+                </div>
+                <div class="adherence-stats">
+                  <div class="adherence-stat">
+                    <span class="dot dot--success"></span>
+                    <span>48 tomadas</span>
+                  </div>
+                  <div class="adherence-stat">
+                    <span class="dot dot--warn"></span>
+                    <span>2 omitidas</span>
+                  </div>
+                  <div class="adherence-stat">
+                    <span class="dot dot--error"></span>
+                    <span>2 perdidas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="offline-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <div>
+                  <strong>Sin conexión · datos guardados</strong>
+                  <span>Tus respuestas se sincronizarán automáticamente al volver la red.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" data-role-panel="medico">
+          <div class="role-panel__grid">
+            <div class="role-panel__info">
+              <span class="role-badge">Navegación: Pacientes · Alertas · Perfil</span>
+              <h3>Seguimiento clínico oportuno sin saturación</h3>
+              <p>
+                El médico dispone de poco tiempo entre consultas. Su panel ordena a los pacientes por necesidad de atención y destaca solo las alertas relevantes.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Lista priorizada por cumplimiento</strong> para detectar abandono antes de la siguiente cita.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Alertas inteligentes</strong> emitidas una sola vez por cada racha de 3 tomas perdidas seguidas.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Recetas seguras e inmutables</strong> firmadas con huella o PIN; ante un error se cancela y se emite otra.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" /></svg>
+                  <span><strong>Detalle completo por paciente</strong> con recetas activas, progreso y registro de cada toma.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="role-visual-card">
+              <div class="alert-preview-card">
+                <div class="alert-preview-card__head">
+                  <span class="status-tag status-tag--error">Alerta de seguimiento</span>
+                  <span class="alert-preview-card__time">Hoy, 11:05 AM</span>
+                </div>
+                <h4>Roberto Sánchez</h4>
+                <p>3 tomas perdidas seguidas en <strong>Losartán 50 mg · cada 12 h</strong></p>
+                <div class="alert-preview-card__bar">
+                  <span>Cumplimiento actual</span>
+                  <strong>45%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-track__fill progress-track__fill--error" style="width: 45%"></div>
+                </div>
+              </div>
+              <div class="fingerprint-preview">
+                <div class="fingerprint-preview__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+                    <path d="M2 12a10 10 0 0 1 18-6" />
+                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Firma biométrica verificada</strong>
+                  <span>Cada receta queda respaldada con la identidad del médico tratante.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Comparativa -->
+    <section class="section section--tinted" id="comparativa">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Propuesta de valor</span>
+          <h2 class="section-title">¿Por qué MediAlert es diferente?</h2>
+          <p class="section-subtitle">
+            Las aplicaciones tradicionales dejan toda la captura al paciente y solo avisan a familiares. MediAlert integra directamente al médico en el tratamiento.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Medisafe</th>
+                <th>MyTherapy</th>
+                <th>Alarma o pastillero</th>
+                <th class="is-highlight">MediAlert</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recordatorio</strong></td>
+                <td>Insiste hasta confirmar</td>
+                <td>Suena hasta confirmar</td>
+                <td>Sí, sin registro</td>
+                <td class="is-highlight">Vibración, linterna y notificación</td>
+              </tr>
+              <tr>
+                <td><strong>Quién captura el tratamiento</strong></td>
+                <td>El paciente</td>
+                <td>El paciente</td>
+                <td>El paciente</td>
+                <td class="is-highlight">El médico</td>
+              </tr>
+              <tr>
+                <td><strong>Seguimiento externo</strong></td>
+                <td>Un familiar (Medfriend)</td>
+                <td>Un familiar o contacto</td>
+                <td>No incluye</td>
+                <td class="is-highlight">El médico, con alertas automáticas</td>
+              </tr>
+              <tr>
+                <td><strong>Costo</strong></td>
+                <td>Gratis, con versión Premium</td>
+                <td>Gratis con anuncios y Plus</td>
+                <td>Gratis</td>
+                <td class="is-highlight">Gratis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Equipo de desarrollo -->
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Equipo de desarrollo</span>
+          <h2 class="section-title">Conoce a los creadores de MediAlert</h2>
+          <p class="section-subtitle">
+            Proyecto desarrollado en la Universidad Politécnica de Chiapas, carrera de Ingeniería en Tecnologías de la Información e Innovación Digital.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Jonathan Rodríguez Cabrera -->
+          <article class="team-card reveal" data-delay="80">
+            <div class="team-card__header">
+              <div class="team-avatar" aria-hidden="true">JR</div>
+              <div>
+                <h3 class="team-card__name">Jonathan Rodríguez Cabrera</h3>
+                <p class="team-card__role">Desarrollador Móvil · Co-creador de MediAlert</p>
+              </div>
+            </div>
+
+            <p class="team-card__bio">
+              Estudiante de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas. Enfocado en arquitectura móvil Android, diseño de interfaces clínicas y experiencia de usuario.
+            </p>
+
+            <div class="team-card__contact-row">
+              <span class="team-email" title="jonathanrodriguezcabrera1811@gmail.com">jonathanrodriguezcabrera1811@gmail.com</span>
+              <button
+                type="button"
+                class="icon-copy-btn"
+                data-copy="jonathanrodriguezcabrera1811@gmail.com"
+                aria-label="Copiar correo de Jonathan Rodríguez Cabrera"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+
+            <div class="team-card__links">
+              <a
+                href="https://www.linkedin.com/in/jonathan-rodr%C3%ADguez-cabrera-ba8486435?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://github.com/JonnySDE"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <button
+                type="button"
+                class="social-link social-link--primary"
+                data-select-recipient="jonathan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Escribir</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Manuel de Jesús Herrera Mérida -->
+          <article class="team-card reveal" data-delay="160">
+            <div class="team-card__header">
+              <div class="team-avatar" aria-hidden="true">MH</div>
+              <div>
+                <h3 class="team-card__name">Manuel de Jesús Herrera Mérida</h3>
+                <p class="team-card__role">Desarrollador Móvil · Co-creador de MediAlert</p>
+              </div>
+            </div>
+
+            <p class="team-card__bio">
+              Estudiante de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas. Enfocado en desarrollo de software, integración de flujos clínicos y soluciones tecnológicas centradas en el usuario.
+            </p>
+
+            <div class="team-card__contact-row">
+              <span class="team-email" title="253391@it2id.upchiapas.edu.mx">253391@it2id.upchiapas.edu.mx</span>
+              <button
+                type="button"
+                class="icon-copy-btn"
+                data-copy="253391@it2id.upchiapas.edu.mx"
+                aria-label="Copiar correo de Manuel de Jesús Herrera Mérida"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+
+            <div class="team-card__links">
+              <a
+                href="https://www.linkedin.com/in/manuel-de-jes%C3%BAs-herrera-b59a39436?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://github.com/manu-09-web"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <button
+                type="button"
+                class="social-link social-link--primary"
+                data-select-recipient="manuel"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Escribir</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección: Comunicación directa con el equipo -->
+    <section class="section section--contact" id="contacto">
+      <div class="container">
+        <div class="contact-layout reveal">
+          <div class="contact-info">
+            <span class="eyebrow eyebrow--light">Comunicación directa</span>
+            <h2 class="contact-info__title">¿Tienes preguntas, propuestas o deseas participar en pruebas piloto?</h2>
+            <p class="contact-info__text">
+              Escríbenos directamente. Puedes dirigir tu mensaje a todo el equipo de desarrollo o elegir a uno de los integrantes para recibir respuesta sobre MediAlert.
+            </p>
+
+            <div class="contact-direct-list">
+              <div class="contact-direct-item">
+                <div class="contact-direct-item__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Jonathan Rodríguez Cabrera</strong>
+                  <a href="mailto:jonathanrodriguezcabrera1811@gmail.com">jonathanrodriguezcabrera1811@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-direct-item">
+                <div class="contact-direct-item__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Manuel de Jesús Herrera Mérida</strong>
+                  <a href="mailto:253391@it2id.upchiapas.edu.mx">253391@it2id.upchiapas.edu.mx</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="recipient">Destinatario</label>
+              <div class="recipient-selector" role="radiogroup" aria-label="Seleccionar destinatario">
+                <label class="recipient-option">
+                  <input type="radio" name="recipient" value="equipo" checked />
+                  <span>Todo el equipo</span>
+                </label>
+                <label class="recipient-option">
+                  <input type="radio" name="recipient" value="jonathan" />
+                  <span>Jonathan</span>
+                </label>
+                <label class="recipient-option">
+                  <input type="radio" name="recipient" value="manuel" />
+                  <span>Manuel</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senderName">Tu nombre</label>
+                <input type="text" id="senderName" name="senderName" placeholder="Ej. Dra. Sofía Ramírez" required />
+              </div>
+              <div class="form-group">
+                <label for="senderEmail">Tu correo electrónico</label>
+                <input type="email" id="senderEmail" name="senderEmail" placeholder="nombre@correo.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Motivo del mensaje</label>
+              <select id="subject" name="subject">
+                <option value="Información sobre MediAlert">Información general sobre MediAlert</option>
+                <option value="Pruebas piloto y validación">Pruebas piloto y validación con pacientes o médicos</option>
+                <option value="Colaboración técnica">Colaboración técnica o académica</option>
+                <option value="Consulta directa al equipo">Otra consulta</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Cuéntanos en qué podemos ayudarte o qué te gustaría conocer del proyecto..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                <span>Enviar por correo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn--outline btn--lg" id="copyMessageBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copiar mensaje</span>
+              </button>
+            </div>
+            <p class="form-note" id="formNote">
+              Se abrirá tu cliente de correo con el destinatario y el mensaje prellenados, o puedes copiar el texto con un clic.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand brand--light">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              <path d="M8.5 11h2l1.2-2.2 1.6 4.4 1.2-2.2h1.5" />
+            </svg>
+          </span>
+          <span class="brand__text">MediAlert</span>
+        </a>
+        <p class="footer__desc">
+          Aplicación Android para la prescripción y el seguimiento de medicamentos. Universidad Politécnica de Chiapas · Ingeniería en Tecnologías de la Información e Innovación Digital.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#problema">El problema</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#roles">Roles</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 MediAlert · Jonathan Rodríguez Cabrera &amp; Manuel de Jesús Herrera Mérida</span>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
