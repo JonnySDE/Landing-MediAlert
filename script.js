@@ -292,12 +292,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const params = new URLSearchParams();
-      if (payload.ccEmail) params.set('cc', payload.ccEmail);
-      params.set('subject', payload.subject);
-      params.set('body', payload.body);
+      const queryParts = [];
+      if (payload.ccEmail) {
+        queryParts.push(`cc=${encodeURIComponent(payload.ccEmail)}`);
+      }
+      queryParts.push(`subject=${encodeURIComponent(payload.subject)}`);
+      queryParts.push(`body=${encodeURIComponent(payload.body)}`);
 
-      window.location.href = `mailto:${payload.toEmail}?${params.toString()}`;
+      window.location.href = `mailto:${payload.toEmail}?${queryParts.join('&')}`;
       showToast('Abriendo tu cliente de correo para enviar el mensaje.');
     });
   }
