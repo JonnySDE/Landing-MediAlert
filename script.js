@@ -248,10 +248,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* --------------------------------------------------------------------------
-     Direct Contact Form (mailto + Copy formatted message)
+     Direct Contact Form (FormSubmit AJAX + Copy formatted message)
      -------------------------------------------------------------------------- */
   const contactForm = document.getElementById('contactForm');
   const copyMessageBtn = document.getElementById('copyMessageBtn');
+  const submitContactBtn = document.getElementById('submitContactBtn');
+  const formNote = document.getElementById('formNote');
 
   function getFormPayload() {
     const recipient = document.querySelector('input[name="recipient"]:checked')?.value || 'equipo';
@@ -274,16 +276,15 @@ document.addEventListener('DOMContentLoaded', () => {
       '',
       message,
       '',
-      '---',
-      `Enviado por: ${senderName || 'Visitante'}`,
-      `Correo de contacto: ${senderEmail || 'No proporcionado'}`
+      `Saludos,`,
+      `${senderName || 'Visitante'} (${senderEmail || 'Sin correo'})`
     ].join('\n');
 
-    return { toEmail, ccEmail, subject: `[MediAlert] ${subject}`, body, senderName, senderEmail, message };
+    return { toEmail, ccEmail, subject: `${subject} - MediAlert`, body, senderName, senderEmail, message };
   }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const payload = getFormPayload();
 
@@ -292,15 +293,59 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const queryParts = [];
-      if (payload.ccEmail) {
-        queryParts.push(`cc=${encodeURIComponent(payload.ccEmail)}`);
+      const originalBtnHtml = submitContactBtn ? submitContactBtn.innerHTML : '';
+      if (submitContactBtn) {
+        submitContactBtn.disabled = true;
+        submitContactBtn.innerHTML = '<span>Enviando mensaje...</span>';
       }
-      queryParts.push(`subject=${encodeURIComponent(payload.subject)}`);
-      queryParts.push(`body=${encodeURIComponent(payload.body)}`);
 
-      window.location.href = `mailto:${payload.toEmail}?${queryParts.join('&')}`;
-      showToast('Abriendo tu cliente de correo para enviar el mensaje.');
+      try {
+        const requestBody = {
+          Nombre: payload.senderName,
+          Correo: payload.senderEmail,
+          Motivo: payload.subject,
+          Mensaje: payload.message,
+          _subject: payload.subject,
+          _replyto: payload.senderEmail,
+          _template: 'table',
+          _captcha: 'false'
+        };
+
+        if (payload.ccEmail) {
+          requestBody._cc = payload.ccEmail;
+        }
+
+        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(payload.toEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && (data.success === 'true' || data.success === true)) {
+          contactForm.reset();
+          showToast('Mensaje enviado correctamente al equipo de MediAlert.');
+          if (formNote) {
+            formNote.textContent = 'Mensaje enviado con éxito. El equipo recibirá la notificación en su correo.';
+          }
+        } else {
+          throw new Error(data.message || 'No se pudo completar el envío');
+        }
+      } catch {
+        showToast('No se pudo enviar en línea. Puedes usar "Copiar mensaje" para enviarlo manualmente.');
+        if (formNote) {
+          formNote.textContent = 'Verifica tu conexión a internet o copia el mensaje para enviarlo desde tu correo.';
+        }
+      } finally {
+        if (submitContactBtn) {
+          submitContactBtn.disabled = false;
+          submitContactBtn.innerHTML = originalBtnHtml;
+        }
+      }
     });
   }
 
